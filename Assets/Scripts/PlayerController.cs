@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     private bool isGrounded;
     private float moveInput;
+    public AudioSource audioSource;
+    public AudioClip jumpSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,6 +23,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f) return;
 
         moveInput = Input.GetAxisRaw("Horizontal");
 
@@ -31,9 +34,11 @@ public class PlayerController : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.1f, groundLayer);
         if(Input.GetButtonDown("Jump") && isGrounded)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        if (audioSource != null && jumpSound != null) audioSource.PlayOneShot(jumpSound);
         }
         animator.SetBool("isJumping", !isGrounded);
+        animator.SetBool("isRunning", moveInput != 0);
     }
     void FixedUpdate()
     {
