@@ -10,6 +10,12 @@ public class GameManager : MonoBehaviour
     public GameObject menuPausa;
     public TextMeshProUGUI ScoreText;
     private int Score = 0;
+    public int Puntaje => Score;
+    public void RestaurarPuntaje(int puntos, int monedas)
+    {
+        Score = puntos;
+        CoinsCollected = monedas;
+    }
     public int CoinsCollected { get; private set; }
     public AudioSource audioSource;
     public AudioClip gameOverSound;
@@ -61,9 +67,8 @@ public class GameManager : MonoBehaviour
     }
     public void Jugar()
     {
-    if (menuInicio != null) menuInicio.SetActive(false);
-    if (menuPausa != null) menuPausa.SetActive(false);
     Time.timeScale = 1f;
+    SceneManager.LoadScene("Mundo Nath");
     }
     public void GameOver()
     {
@@ -96,6 +101,7 @@ public class GameManager : MonoBehaviour
     public void Pausar()
 {
     if (menuPausa == null) return;
+    GetComponent<MenuPrincipal>()?.Guardar();
     menuPausa.SetActive(true);
     menuPausa.transform.SetAsLastSibling();
     Time.timeScale = 0f;

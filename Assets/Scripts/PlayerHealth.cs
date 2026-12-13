@@ -19,6 +19,12 @@ public class PlayerHealth : MonoBehaviour
     public int MaxHealth => maxHealth;
     public event Action HealthChanged;
 
+    public void RestaurarVida(int vida)
+    {
+        currentHealth = Mathf.Clamp(vida, 1, maxHealth);
+        HealthChanged?.Invoke();
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
