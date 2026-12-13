@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDanable
 {
     [SerializeField, Min(1)] private int maxHealth = 3;
     public AudioClip damageSound;
@@ -78,6 +78,11 @@ public class PlayerHealth : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void RecibirDanio(int cantidad)
+    {
+        TakeDamage(cantidad);
     }
 
     public bool Heal(int amount)
