@@ -9,7 +9,7 @@ public class Collectible : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
-        if (!collected && player != null && player.CurrentHealth > 0 && GameManager.Instance != null)
+        if (!collected && player != null && player.CurrentHealth > 0)
         {
             collected = true;
             GameManager.Instance.AddScore(points);

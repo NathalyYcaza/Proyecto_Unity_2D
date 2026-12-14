@@ -6,7 +6,7 @@ public class PlayerCollision : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
-            GameManager.Instance.GameOver();
+            ControlNivel.Instance.GameOver();
         }
     }
 }

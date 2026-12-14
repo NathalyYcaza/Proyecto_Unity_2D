@@ -6,7 +6,7 @@ public class Bandera : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameManager.Instance.Victoria();
+            ControlNivel.Instance.Victoria();
         }
     }
 }

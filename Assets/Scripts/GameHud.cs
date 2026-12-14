@@ -5,15 +5,34 @@ using TMPro;
 // Interfaz fija a la pantalla, independiente del movimiento de la camara.
 public class GameHud : MonoBehaviour
 {
-    private GameManager manager;
+    private ControlNivel manager;
+    private GameManager gestor;
     private PlayerHealth health;
     private GameObject canvasObject;
     private TextMeshProUGUI lives;
     private TextMeshProUGUI coins;
 
+    // El HUD se entera de los cambios de monedas por el evento del GameManager.
+    private void OnEnable()
+    {
+        gestor = GameManager.Instance;
+        gestor.OnPuntajeCambiado += ActualizarMonedas;
+    }
+
+    private void OnDisable()
+    {
+        if (gestor != null)
+            gestor.OnPuntajeCambiado -= ActualizarMonedas;
+    }
+
+    private void ActualizarMonedas()
+    {
+        if (coins != null) coins.text = "×" + gestor.CoinsCollected.ToString("D2");
+    }
+
     private void Start()
     {
-        manager = GetComponent<GameManager>();
+        manager = GetComponent<ControlNivel>();
         health = GameObject.Find("Player").GetComponent<PlayerHealth>();
         canvasObject = new GameObject("HUD Vida y Monedas", typeof(Canvas), typeof(CanvasScaler));
         canvasObject.transform.SetParent(transform, false);
@@ -34,6 +53,7 @@ public class GameHud : MonoBehaviour
         }
         foreach (HealthDisplay display in FindObjectsByType<HealthDisplay>(FindObjectsSortMode.None))
             display.HideLegacyDisplay();
+        ActualizarMonedas();
     }
 
     private TextMeshProUGUI Card(string name, float y, bool heart)
@@ -85,7 +105,6 @@ public class GameHud : MonoBehaviour
             && !(manager.menuPausa != null && manager.menuPausa.activeSelf);
         canvasObject.SetActive(visible);
         if (health != null) lives.text = "×" + health.CurrentHealth.ToString("D2");
-        coins.text = "×" + manager.CoinsCollected.ToString("D2");
     }
 }
 

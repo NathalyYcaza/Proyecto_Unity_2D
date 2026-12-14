@@ -47,6 +47,7 @@ public class MenuPrincipal : MonoBehaviour
     public void JugarMundoDos()
     {
         if (!mundoDos.interactable) return;
+        GameManager.Instance.NuevaPartida();
         Time.timeScale = 1f;
         SceneManager.LoadScene(escenaMundoDos);
     }

@@ -2,10 +2,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Salida del nivel de Juan: deja pasar al recoger suficientes monedas y muestra la victoria. Autor: Juan
+// Salida del nivel de Juan: deja pasar al recoger suficientes monedas y carga la escena final. Autor: Juan
 public class MetaNivel : MonoBehaviour
 {
-    [SerializeField] private string siguienteEscena = "MenuPrincipal";
+    [SerializeField] private string siguienteEscena = "EscenaFinal";
     [SerializeField] private int monedasNecesarias = 60;
     [SerializeField] private TMP_Text aviso;
 
@@ -34,9 +34,6 @@ public class MetaNivel : MonoBehaviour
             return;
         }
 
-        if (GameManager.Instance != null && GameManager.Instance.menuVictoria != null)
-            GameManager.Instance.Victoria();
-        else
-            SceneManager.LoadScene(siguienteEscena);
+        SceneManager.LoadScene(siguienteEscena);
     }
 }

@@ -67,13 +67,13 @@ public class PlayerHealth : MonoBehaviour, IDanable
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
 
-            if (GameManager.Instance != null)
+            if (ControlNivel.Instance != null)
             {
-                GameManager.Instance.GameOver();
+                ControlNivel.Instance.GameOver();
             }
             else
             {
-                Debug.LogError("Falta un GameManager activo en la escena.", this);
+                Debug.LogError("Falta un ControlNivel activo en la escena.", this);
             }
         }
 

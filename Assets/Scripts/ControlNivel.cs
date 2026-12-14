@@ -2,33 +2,22 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-public class GameManager : MonoBehaviour
+// Menús de cada escena (inicio, pausa, game over y victoria); el estado global lo lleva el GameManager. Autor: Nath y Juan
+public class ControlNivel : MonoBehaviour
 {
-    public static GameManager Instance;
+    public static ControlNivel Instance;
     public GameObject gameOverPanel;
     public GameObject menuInicio;
     public GameObject menuPausa;
     public TextMeshProUGUI ScoreText;
-    private int Score = 0;
-    public int Puntaje => Score;
-    public void RestaurarPuntaje(int puntos, int monedas)
-    {
-        Score = puntos;
-        CoinsCollected = monedas;
-    }
-    public int CoinsCollected { get; private set; }
     public AudioSource audioSource;
     public AudioClip gameOverSound;
     public GameObject menuVictoria;
     public TextMeshProUGUI puntajeFinal;
     public AudioClip victoriaSound;
 
-    public void AddScore(int amount)
-    {
-        Score += amount;
-        CoinsCollected++;
-        if (ScoreText != null) ScoreText.text = "Puntaje: " + Score;
-    }
+    public bool VictoriaMostrada => menuVictoria != null && menuVictoria.activeSelf;
+
     void Awake()
     {
         Instance = this;
@@ -41,6 +30,7 @@ public class GameManager : MonoBehaviour
         }
         if (menuInicio == null)
         {
+            GameManager.Instance.GuardarInicioNivel();
             if (GetComponent<GameHud>() == null) gameObject.AddComponent<GameHud>();
             gameObject.AddComponent<GuardadoNivel>();
         }
@@ -48,8 +38,6 @@ public class GameManager : MonoBehaviour
         if (gameOverPanel != null)
             gameOverPanel.SetActive(false);
 
-        if (ScoreText != null)
-            ScoreText.text = "Puntaje: " + Score;
         if (menuVictoria != null)
             menuVictoria.SetActive(false);
     }
@@ -62,7 +50,7 @@ public class GameManager : MonoBehaviour
         menuVictoria.transform.SetAsLastSibling();
 
         if (puntajeFinal != null)
-            puntajeFinal.text = "Puntaje final: " + Score;
+            puntajeFinal.text = "Puntaje final: " + GameManager.Instance.Puntaje;
 
         if (audioSource != null && victoriaSound != null)
             audioSource.PlayOneShot(victoriaSound, 3f);
@@ -71,6 +59,7 @@ public class GameManager : MonoBehaviour
     }
     public void Jugar()
     {
+    GameManager.Instance.NuevaPartida();
     Time.timeScale = 1f;
     SceneManager.LoadScene("Mundo Nath");
     }
@@ -78,7 +67,7 @@ public class GameManager : MonoBehaviour
     {
         if (gameOverPanel == null)
         {
-            Debug.LogError("Asigna Game Over Panel en el Inspector del GameManager.", this);
+            Debug.LogError("Asigna Game Over Panel en el Inspector del ControlNivel.", this);
             return;
         }
 
@@ -105,6 +94,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        GameManager.Instance.VolverAlInicioNivel();
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }

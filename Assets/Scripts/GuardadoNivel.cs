@@ -11,6 +11,7 @@ public class GuardadoNivel : MonoBehaviour
     private static string Ruta => Path.Combine(Application.persistentDataPath, "partida-plum.json");
     private static PartidaGuardada pendiente;
     private GameManager gestor;
+    private ControlNivel control;
     private PlayerHealth jugador;
     private Transform[] objetos;
     private string[] claves;
@@ -44,7 +45,8 @@ public class GuardadoNivel : MonoBehaviour
 
     private void Start()
     {
-        gestor = GetComponent<GameManager>();
+        gestor = GameManager.Instance;
+        control = GetComponent<ControlNivel>();
         jugador = FindFirstObjectByType<PlayerHealth>();
         objetos = FindObjectsByType<Collectible>(FindObjectsSortMode.None).Select(m => m.transform)
             .Concat(FindObjectsByType<CorazonVida>(FindObjectsSortMode.None).Select(c => c.transform)).ToArray();
@@ -70,8 +72,7 @@ public class GuardadoNivel : MonoBehaviour
 
     public void Guardar()
     {
-        if (jugador == null || jugador.CurrentHealth <= 0 ||
-            (gestor.menuVictoria != null && gestor.menuVictoria.activeSelf)) return;
+        if (jugador == null || jugador.CurrentHealth <= 0 || control.VictoriaMostrada) return;
         var datos = new PartidaGuardada
         {
             escena = gameObject.scene.name,
