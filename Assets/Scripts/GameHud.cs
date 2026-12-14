@@ -81,6 +81,7 @@ public class GameHud : MonoBehaviour
         if (canvasObject == null || manager == null) return;
         bool visible = !(manager.menuInicio != null && manager.menuInicio.activeSelf)
             && !(manager.gameOverPanel != null && manager.gameOverPanel.activeSelf)
+            && !(manager.menuVictoria != null && manager.menuVictoria.activeSelf)
             && !(manager.menuPausa != null && manager.menuPausa.activeSelf);
         canvasObject.SetActive(visible);
         if (health != null) lives.text = "×" + health.CurrentHealth.ToString("D2");

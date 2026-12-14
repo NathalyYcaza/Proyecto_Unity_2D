@@ -39,7 +39,11 @@ public class GameManager : MonoBehaviour
             menuInicio.SetActive(true);
             menuInicio.transform.SetAsLastSibling();
         }
-        if (GetComponent<GameHud>() == null) gameObject.AddComponent<GameHud>();
+        if (menuInicio == null)
+        {
+            if (GetComponent<GameHud>() == null) gameObject.AddComponent<GameHud>();
+            gameObject.AddComponent<GuardadoNivel>();
+        }
 
         if (gameOverPanel != null)
             gameOverPanel.SetActive(false);
@@ -87,6 +91,18 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f; //Pausa el juego
     }
 
+    public void VolverAlMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MenuPrincipal");
+    }
+
+    public void SiguienteMundo()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Mundo Juan");
+    }
+
     public void RestartGame()
     {
         Time.timeScale = 1f;
@@ -101,7 +117,7 @@ public class GameManager : MonoBehaviour
     public void Pausar()
 {
     if (menuPausa == null) return;
-    GetComponent<MenuPrincipal>()?.Guardar();
+    GetComponent<GuardadoNivel>()?.Guardar();
     menuPausa.SetActive(true);
     menuPausa.transform.SetAsLastSibling();
     Time.timeScale = 0f;

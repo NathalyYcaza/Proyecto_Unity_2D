@@ -3482,7 +3482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#412B41>Cr\xE9ditos\n<size=80%>Plum y NathalyYcaza\nHecho con Unity y TextMesh Pro</size></color>"
+  m_text: "<color=#412B41>Cr\xE9ditos\n\n<size=80%>Juan Araujo\n<size=80%>Nathaly Ycaza"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3605,7 +3605,7 @@ MonoBehaviour:
   - {fileID: 1820000300}
   - {fileID: 1820000310}
   mundoDos: {fileID: 1820000202}
-  escenaMundoDos: Mundo2
+  escenaMundoDos: Mundo Juan
 --- !u!1 &1820000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -4486,7 +4486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mundo 2 - Pr\xF3ximamente"
+  m_text: Mundo 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
