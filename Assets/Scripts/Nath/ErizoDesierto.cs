@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Alterna el descanso, el aviso y el movimiento. Autor: Codex.
+// Alterna el descanso, el aviso y el movimiento de los erizos. Responsable de integración: Nathaly Ycaza.
 public abstract class ErizoDesierto : MonoBehaviour
 {
     private enum Estado { Descanso, Aviso, Movimiento }
@@ -10,7 +10,34 @@ public abstract class ErizoDesierto : MonoBehaviour
     [SerializeField, Min(0.1f)] private float duracion = 1f;
     [SerializeField, Min(0)] private float pausa = 1f;
 
-    protected float Recorrido => Mathf.Max(0f, recorrido);
+    public float Recorrido
+    {
+        get => recorrido;
+        set => recorrido = Mathf.Max(0f, value);
+    }
+
+    public float Duracion
+    {
+        get => duracion;
+        set => duracion = Mathf.Max(0.1f, value);
+    }
+
+    public float Pausa
+    {
+        get => pausa;
+        set => pausa = Mathf.Max(0f, value);
+    }
+
+    // Unity escribe directamente en los campos al cargar la escena o editar el Inspector.
+    protected void OnValidate() => ValidarMovimiento();
+    protected void Awake() => ValidarMovimiento();
+
+    private void ValidarMovimiento()
+    {
+        Recorrido = recorrido;
+        Duracion = duracion;
+        Pausa = pausa;
+    }
 
     protected IEnumerator Start()
     {
@@ -23,7 +50,7 @@ public abstract class ErizoDesierto : MonoBehaviour
             switch (estado)
             {
                 case Estado.Descanso:
-                    yield return new WaitForSeconds(pausa);
+                    yield return new WaitForSeconds(Pausa);
                     estado = Estado.Aviso;
                     break;
                 case Estado.Aviso:
@@ -33,9 +60,9 @@ public abstract class ErizoDesierto : MonoBehaviour
                     estado = Estado.Movimiento;
                     break;
                 case Estado.Movimiento:
-                    for (float tiempo = 0; tiempo < duracion; tiempo += Time.deltaTime)
+                    for (float tiempo = 0; tiempo < Duracion; tiempo += Time.deltaTime)
                     {
-                        transform.position = origen + Desplazamiento(tiempo / duracion);
+                        transform.position = origen + Desplazamiento(tiempo / Duracion);
                         yield return null;
                     }
                     transform.position = origen;

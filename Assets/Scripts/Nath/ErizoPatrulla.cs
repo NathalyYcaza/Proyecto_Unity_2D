@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Recorre la plataforma de ida y vuelta. Autor: Codex.
+// Desplaza al erizo de un extremo al otro de la patrulla. Responsable de integración: Nathaly Ycaza.
 public class ErizoPatrulla : ErizoDesierto
 {
     protected override Vector3 Desplazamiento(float progreso)

@@ -1,21 +1,21 @@
 using UnityEngine;
 
-public class Collectible : MonoBehaviour
+// Suma puntos y reproduce el sonido al recoger una moneda. Autora: Nathaly Ycaza.
+public class Collectible : MonoBehaviour, IRecolectable
 {
-    public int points = 10;
-    public AudioClip collectSound;
+    [SerializeField, Min(0)] private int points = 10;
+    [SerializeField] private AudioClip collectSound;
     private bool collected;
 
-    void OnTriggerEnter2D(Collider2D other)
+    public void Recoger(PlayerHealth jugador)
     {
-        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
-        if (!collected && player != null && player.CurrentHealth > 0)
-        {
-            collected = true;
-            GameManager.Instance.AddScore(points);
-            AudioSource source = player.GetComponent<AudioSource>();
-            if (source != null && collectSound != null) source.PlayOneShot(collectSound);
-            Destroy(gameObject);
-        }
+        if (!isActiveAndEnabled || collected || jugador == null || jugador.CurrentHealth <= 0)
+            return;
+
+        collected = true;
+        GameManager.Instance.AddScore(points);
+        AudioSource source = jugador.GetComponent<AudioSource>();
+        if (source != null && collectSound != null) source.PlayOneShot(collectSound);
+        Destroy(gameObject);
     }
 }

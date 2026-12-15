@@ -1,40 +1,30 @@
 using UnityEngine;
 
+// Recupera vida y conserva el corazón si el jugador ya tiene la vida completa. Autora: Nathaly Ycaza.
 [RequireComponent(typeof(BoxCollider2D))]
-public class CorazonVida : MonoBehaviour
+public class CorazonVida : MonoBehaviour, IRecolectable
 {
     [SerializeField, Min(1)] private int healing = 1;
     private bool collected;
-    public AudioClip collectSound;
+    [SerializeField] private AudioClip collectSound;
 
     private void Reset()
     {
         GetComponent<BoxCollider2D>().isTrigger = true;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        TryCollect(other);
-    }
-
-    private void OnTriggerStay2D(Collider2D other)
-    {
-        TryCollect(other);
-    }
-
-    private void TryCollect(Collider2D other)
+    public void Recoger(PlayerHealth jugador)
     {
         if (!isActiveAndEnabled || collected)
             return;
 
-        PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
-        if (health == null || !health.Heal(healing))
+        // Con vida completa el corazon permanece disponible.
+        if (jugador == null || !jugador.Heal(healing))
             return;
 
-        // Con vida completa el corazon permanece disponible.
         collected = true;
         GetComponent<BoxCollider2D>().enabled = false;
-        AudioSource source = health.GetComponent<AudioSource>();
+        AudioSource source = jugador.GetComponent<AudioSource>();
         if (collectSound != null && source != null)
             source.PlayOneShot(collectSound, 2f);
         Destroy(gameObject);

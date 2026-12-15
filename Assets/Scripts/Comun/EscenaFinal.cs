@@ -1,8 +1,7 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Escena final: muestra el resumen de la partida leído del GameManager y deja volver al menú. Autor: Juan
+// Escena final: muestra el resumen de la partida leído del GameManager y deja volver al menú. Autor: Juan Araujo.
 public class EscenaFinal : MonoBehaviour
 {
     [SerializeField] private TMP_Text textoPuntaje;
@@ -21,7 +20,6 @@ public class EscenaFinal : MonoBehaviour
 
     public void VolverAlMenu()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MenuPrincipal");
+        TransicionEscena.Cargar("MenuPrincipal");
     }
 }

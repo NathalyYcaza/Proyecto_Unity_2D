@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// Guardián de la guarida: al ver al jugador lo persigue sin parar hasta la meta, descansando un momento tras golpearlo. Autor: Juan
+// Guardián de la guarida: al ver al jugador lo persigue sin parar hasta la meta, descansando un momento tras golpearlo. Autor: Juan Araujo.
 public class Guardian : CriaturaMarina
 {
     [SerializeField] private float radioVision = 4.5f;

@@ -1,9 +1,10 @@
 using UnityEngine;
 
+// Sigue al jugador en horizontal con movimiento suavizado. Autora: Nathaly Ycaza.
 public class CameraFollow : MonoBehaviour
 {
-    public Transform player;
-    public float speed = 5f;
+    [SerializeField] private Transform player;
+    [SerializeField, Min(0)] private float speed = 5f;
 
     void LateUpdate()
     {

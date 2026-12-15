@@ -1,23 +1,43 @@
 using UnityEngine;
 
+// Controla el movimiento, el salto, la animación y la recogida de objetos. Autora: Nathaly Ycaza.
 public class PlayerController : MonoBehaviour
 {
-    public float speed = 5f;
-    public float jumpForce= 7f;
-    public Transform groundCheck;
-    public LayerMask groundLayer;
+    [SerializeField, Min(0)] private float speed = 5f;
+    [SerializeField, Min(0)] private float jumpForce = 7f;
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private LayerMask groundLayer;
     private Rigidbody2D rb;
+    private PlayerHealth salud;
     private Animator animator;
     private bool isGrounded;
     private float moveInput;
-    public AudioSource audioSource;
-    public AudioClip jumpSound;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip jumpSound;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
+        salud = GetComponent<PlayerHealth>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        IntentarRecoger(other);
+    }
+
+    // Permite recoger un corazón si perdemos vida mientras seguimos en contacto.
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        IntentarRecoger(other);
+    }
+
+    private void IntentarRecoger(Collider2D other)
+    {
+        IRecolectable objeto = other.GetComponentInParent<IRecolectable>();
+        if (objeto != null)
+            objeto.Recoger(salud);
     }
 
     // Update is called once per frame

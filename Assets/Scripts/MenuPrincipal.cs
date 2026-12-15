@@ -1,9 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
-// Controla los botones del menú y el guardado local. Autoría del equipo con apoyo de Codex.
+// Gestiona los botones de inicio, los mundos, los créditos y la opción de continuar. Autora: Nathaly Ycaza.
 public class MenuPrincipal : MonoBehaviour
 {
     [SerializeField] private Button continuar;
@@ -47,9 +46,7 @@ public class MenuPrincipal : MonoBehaviour
     public void JugarMundoDos()
     {
         if (!mundoDos.interactable) return;
-        GameManager.Instance.NuevaPartida();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(escenaMundoDos);
+        TransicionEscena.Cargar(escenaMundoDos, GameManager.Instance.NuevaPartida);
     }
 
     public void Salir()

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Zona de agua: dentro de ella el jugador puede nadar hacia arriba sin límite y se hunde lentamente. Autor: Juan
+// Zona de agua: dentro de ella el jugador puede nadar hacia arriba sin límite y se hunde lentamente. Autor: Juan Araujo.
 public class ZonaAgua : MonoBehaviour
 {
     [SerializeField] private float impulsoNado = 2.5f;

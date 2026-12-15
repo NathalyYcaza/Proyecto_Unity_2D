@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Pez que nada de lado a lado, metiéndose un poco en la roca antes de dar la vuelta. Autor: Juan
+// Pez que nada de lado a lado, metiéndose un poco en la roca antes de dar la vuelta. Autor: Juan Araujo.
 public class Pez : CriaturaMarina
 {
     [SerializeField] private bool empiezaIzquierda;

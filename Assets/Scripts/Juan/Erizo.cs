@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Erizo de mar que sube y baja de la roca de abajo a la de arriba sin parar. Autor: Juan
+// Erizo de mar que sube y baja de la roca de abajo a la de arriba sin parar. Autor: Juan Araujo.
 public class Erizo : CriaturaMarina
 {
     [SerializeField] private bool empiezaBajando;

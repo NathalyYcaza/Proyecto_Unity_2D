@@ -1,4 +1,4 @@
-// Estados posibles del guardián de la guarida. Autor: Juan
+// Estados posibles del guardián de la guarida. Autor: Juan Araujo.
 public enum EstadoGuardian
 {
     Vigilar,

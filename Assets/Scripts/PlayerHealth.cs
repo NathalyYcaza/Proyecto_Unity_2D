@@ -1,11 +1,12 @@
 using System;
 using UnityEngine;
 
+// Gestiona la vida, el daño y la inmunidad temporal del jugador. Autores: Nathaly Ycaza y Juan Araujo.
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerHealth : MonoBehaviour, IDanable
 {
     [SerializeField, Min(1)] private int maxHealth = 3;
-    public AudioClip damageSound;
+    [SerializeField] private AudioClip damageSound;
     [SerializeField, Min(0.1f)] private float invulnerabilityTime = 1f;
     [SerializeField] private int currentHealth;
 

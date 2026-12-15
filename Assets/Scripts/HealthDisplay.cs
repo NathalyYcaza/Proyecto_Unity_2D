@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+// Actualiza los corazones del mapa cuando cambia la vida del jugador. Autora: Nathaly Ycaza.
 public class HealthDisplay : MonoBehaviour
 {
     public void HideLegacyDisplay()

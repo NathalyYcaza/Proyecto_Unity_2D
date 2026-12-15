@@ -2,9 +2,8 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Guarda el nivel en disco y recupera la partida al entrar desde el menú. Autor: Codex.
+// Guarda y restaura el progreso de cada mundo en JSON. Integración: Nathaly Ycaza y Juan Araujo.
 [DefaultExecutionOrder(100)]
 public class GuardadoNivel : MonoBehaviour
 {
@@ -38,9 +37,7 @@ public class GuardadoNivel : MonoBehaviour
 
     public static void Reanudar(PartidaGuardada datos)
     {
-        pendiente = datos;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(datos.escena);
+        TransicionEscena.Cargar(datos.escena, () => pendiente = datos);
     }
 
     private void Start()

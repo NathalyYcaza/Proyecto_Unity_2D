@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Estado global de la partida (puntaje, monedas y tiempo) que sobrevive a los cambios de escena. Autor: Juan
+// Estado global de la partida (puntaje, monedas y tiempo) que sobrevive a los cambios de escena. Autor: Juan Araujo.
 public class GameManager : MonoBehaviour
 {
     private static GameManager instancia;

@@ -1,4 +1,4 @@
-// Datos de la partida del nivel actual. Autoría del equipo con apoyo de Codex.
+// Agrupa los datos que se guardan de la partida. Autora: Nathaly Ycaza.
 [System.Serializable]
 public class PartidaGuardada
 {

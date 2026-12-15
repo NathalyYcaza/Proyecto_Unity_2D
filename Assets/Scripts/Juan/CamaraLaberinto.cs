@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Cámara del laberinto de agua: sigue al jugador en ambos ejes sin mostrar nada fuera del mapa. Autor: Juan
+// Cámara del laberinto de agua: sigue al jugador en ambos ejes sin mostrar nada fuera del mapa. Autor: Juan Araujo.
 [RequireComponent(typeof(Camera))]
 public class CamaraLaberinto : MonoBehaviour
 {

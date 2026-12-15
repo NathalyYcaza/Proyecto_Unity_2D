@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-// Interfaz fija a la pantalla, independiente del movimiento de la camara.
+// Muestra las vidas y las monedas durante la partida. Autores: Nathaly Ycaza y Juan Araujo.
 public class GameHud : MonoBehaviour
 {
     private ControlNivel manager;
@@ -45,12 +45,6 @@ public class GameHud : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         lives = Card("Vida", 16, true);
         coins = Card("Monedas", 82, false);
-        if (manager.ScoreText != null)
-        {
-            manager.ScoreText.gameObject.SetActive(false);
-            Transform oldHud = manager.ScoreText.transform.parent.Find("HUD");
-            if (oldHud != null) oldHud.gameObject.SetActive(false);
-        }
         foreach (HealthDisplay display in FindObjectsByType<HealthDisplay>(FindObjectsSortMode.None))
             display.HideLegacyDisplay();
         ActualizarMonedas();
@@ -99,19 +93,15 @@ public class GameHud : MonoBehaviour
     private void LateUpdate()
     {
         if (canvasObject == null || manager == null) return;
-        bool visible = !(manager.menuInicio != null && manager.menuInicio.activeSelf)
-            && !(manager.gameOverPanel != null && manager.gameOverPanel.activeSelf)
-            && !(manager.menuVictoria != null && manager.menuVictoria.activeSelf)
-            && !(manager.menuPausa != null && manager.menuPausa.activeSelf);
-        canvasObject.SetActive(visible);
+        canvasObject.SetActive(manager.HudVisible);
         if (health != null) lives.text = "×" + health.CurrentHealth.ToString("D2");
     }
 }
 
-// Formas vectoriales: no dependen de que la fuente tenga simbolos de corazon o moneda.
+// Dibuja el fondo y las formas de los indicadores del juego. Autora: Nathaly Ycaza.
 public class HudShape : MaskableGraphic
 {
-    public int kind;
+    [SerializeField] private int kind;
     protected override void OnPopulateMesh(VertexHelper mesh)
     {
         mesh.Clear();

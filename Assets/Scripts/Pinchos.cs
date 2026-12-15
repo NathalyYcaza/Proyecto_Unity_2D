@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Aplica daño mientras el jugador toca los pinchos. Autora: Nathaly Ycaza.
 [RequireComponent(typeof(BoxCollider2D))]
 public class Pinchos : MonoBehaviour
 {

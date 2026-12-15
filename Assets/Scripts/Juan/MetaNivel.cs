@@ -1,8 +1,7 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Salida del nivel de Juan: deja pasar al recoger suficientes monedas y carga la escena final. Autor: Juan
+// Salida del nivel de Juan: deja pasar al recoger suficientes monedas y carga la escena final. Autor: Juan Araujo.
 public class MetaNivel : MonoBehaviour
 {
     [SerializeField] private string siguienteEscena = "EscenaFinal";
@@ -34,6 +33,6 @@ public class MetaNivel : MonoBehaviour
             return;
         }
 
-        SceneManager.LoadScene(siguienteEscena);
+        TransicionEscena.Cargar(siguienteEscena);
     }
 }

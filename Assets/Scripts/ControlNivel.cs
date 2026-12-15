@@ -2,21 +2,35 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-// Menús de cada escena (inicio, pausa, game over y victoria); el estado global lo lleva el GameManager. Autor: Nath y Juan
+// Gestiona los menús, la pausa y los cambios de nivel. Autores: Nathaly Ycaza y Juan Araujo.
 public class ControlNivel : MonoBehaviour
 {
-    public static ControlNivel Instance;
-    public GameObject gameOverPanel;
-    public GameObject menuInicio;
-    public GameObject menuPausa;
-    public TextMeshProUGUI ScoreText;
-    public AudioSource audioSource;
-    public AudioClip gameOverSound;
-    public GameObject menuVictoria;
-    public TextMeshProUGUI puntajeFinal;
-    public AudioClip victoriaSound;
+    public static ControlNivel Instance { get; private set; }
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject menuInicio;
+    [SerializeField] private GameObject menuPausa;
+    [SerializeField] private TextMeshProUGUI ScoreText;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip gameOverSound;
+    [SerializeField] private GameObject menuVictoria;
+    [SerializeField] private TextMeshProUGUI puntajeFinal;
+    [SerializeField] private AudioClip victoriaSound;
 
     public bool VictoriaMostrada => menuVictoria != null && menuVictoria.activeSelf;
+
+    public bool HudVisible =>
+        !(menuInicio != null && menuInicio.activeSelf) &&
+        !(gameOverPanel != null && gameOverPanel.activeSelf) &&
+        !VictoriaMostrada &&
+        !(menuPausa != null && menuPausa.activeSelf);
+
+    private void OcultarHudAnterior()
+    {
+        if (ScoreText == null) return;
+        ScoreText.gameObject.SetActive(false);
+        Transform anterior = ScoreText.transform.parent.Find("HUD");
+        if (anterior != null) anterior.gameObject.SetActive(false);
+    }
 
     void Awake()
     {
@@ -30,6 +44,7 @@ public class ControlNivel : MonoBehaviour
         }
         if (menuInicio == null)
         {
+            OcultarHudAnterior();
             GameManager.Instance.GuardarInicioNivel();
             if (GetComponent<GameHud>() == null) gameObject.AddComponent<GameHud>();
             gameObject.AddComponent<GuardadoNivel>();
@@ -59,9 +74,7 @@ public class ControlNivel : MonoBehaviour
     }
     public void Jugar()
     {
-    GameManager.Instance.NuevaPartida();
-    Time.timeScale = 1f;
-    SceneManager.LoadScene("Mundo Nath");
+        TransicionEscena.Cargar("Mundo Nath", GameManager.Instance.NuevaPartida);
     }
     public void GameOver()
     {
@@ -82,21 +95,17 @@ public class ControlNivel : MonoBehaviour
 
     public void VolverAlMenu()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MenuPrincipal");
+        TransicionEscena.Cargar("MenuPrincipal");
     }
 
     public void SiguienteMundo()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("Mundo Juan");
+        TransicionEscena.Cargar("Mundo Juan");
     }
 
     public void RestartGame()
     {
-        GameManager.Instance.VolverAlInicioNivel();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        TransicionEscena.Cargar(SceneManager.GetActiveScene().name, GameManager.Instance.VolverAlInicioNivel);
     }
 
     private void OnDestroy()
@@ -120,7 +129,7 @@ public void Continuar()
 }
     void Update()
 {
-    if (Input.GetKeyDown(KeyCode.Escape))
+    if (!TransicionEscena.EnCurso && Input.GetKeyDown(KeyCode.Escape))
     {
         if (menuVictoria != null && menuVictoria.activeSelf)
             return;

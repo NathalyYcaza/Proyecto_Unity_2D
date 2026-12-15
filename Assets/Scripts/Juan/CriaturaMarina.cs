@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Clase base de las criaturas del nivel de agua: cada una se mueve a su manera y daña al jugador al tocarlo. Autor: Juan
+// Clase base de las criaturas del nivel de agua: cada una se mueve a su manera y daña al jugador al tocarlo. Autor: Juan Araujo.
 public abstract class CriaturaMarina : MonoBehaviour
 {
     [SerializeField] private float velocidad = 2f;
