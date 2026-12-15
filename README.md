@@ -34,7 +34,7 @@ El archivo local `partida-plum.json` se almacena en `Application.persistentDataP
 | Nathaly Ycaza | Mundo Nath. Plataformas, obstáculos y erizos con patrones de salto y patrulla. | Menú principal, HUD de vidas y monedas, controles del jugador y guardado en JSON. |
 | Juan Araujo | Mundo Juan. Laberinto acuático, natación, criaturas y guardián. | Estado global persistente, evento de puntaje, interfaz de daño y resumen de la partida. |
 
-Los aportes de integración aparecen en Git bajo los nombres `Plum` y `Juan04A`. El registro inicial figura como `NathalyYcaza`.
+En el historial de Git, los commits de `NathalyYcaza` y `Plum` corresponden a **Nathaly Ycaza**. Los de `Juan04A` corresponden a **Juan Araujo**.
 
 ### Registro de integración
 
@@ -43,7 +43,7 @@ El **13 de diciembre de 2026** se integraron los dos niveles. La distribución d
 | Commit | Aporte |
 | --- | --- |
 | `aac9aa6` | Juan integró el nivel acuático y la interfaz `IDanable`. |
-| `ad320bf` | Se actualizaron el menú y Mundo Nath y se incorporó `GuardadoNivel`. |
+| `ad320bf` | Nathaly actualizó el menú y Mundo Nath e incorporó `GuardadoNivel`. |
 | `58d0d98` | Juan separó el estado persistente de `GameManager` de los menús de `ControlNivel` y conectó el evento de puntaje con el HUD. |
 | `0e55ef1` | Juan añadió la escena final y el regreso al menú. |
 
