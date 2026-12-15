@@ -3437,6 +3437,7 @@ GameObject:
   - component: {fileID: 1810000401}
   - component: {fileID: 1810000403}
   - component: {fileID: 1810000402}
+  - component: {fileID: 1967900451}
   m_Layer: 5
   m_Name: PanelCreditos
   m_TagString: Untagged
@@ -3458,10 +3459,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1436173990}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.14, y: 0.37}
-  m_AnchorMax: {x: 0.86, y: 0.64}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 145}
+  m_SizeDelta: {x: 460, y: 44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1810000402
 MonoBehaviour:
@@ -3483,7 +3484,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<color=#412B41>Cr\xE9ditos\n\n<size=80%>Juan Araujo\n<size=80%>Nathaly Ycaza"
+  m_text: "<size=24><b>Juna's World</b></size>\n<i>Una aventura, dos mundos.</i>\n\n<color=#125953><b>DESARROLLO Y PROGRAMACIÓN</b></color>\n\n<size=22><b>Nathaly Ycaza</b></size>\nMundo Nath y plataformas\nMenús, interfaz y guardado de partidas\n\n<size=22><b>Juan Araujo</b></size>\nMundo Juan, natación y enemigos\nEstado global y resumen de la partida\n\n<color=#125953><b>MÚSICA Y EFECTOS DE SONIDO</b></color>\n\n<b>Mundo Nath</b>\nMusica_nivelNath.mp3\n<b>Mundo Juan</b>\nmusica agua 2.mp3\n\n<b>Pixabay</b>\nMoneda de Nath, corazón y daño\n<b>Myinstants / 101soundboards.com</b>\nFin de partida\n\n<color=#125953><b>HERRAMIENTAS</b></color>\nUnity 6   /   C#   /   Visual Studio Code\nGit y GitHub\n\n<color=#125953><b>PROYECTO ACADÉMICO</b></color>\n<b>Universidad Espíritu Santo</b>\nLenguajes de Programación\nDocente: Ing. Vanessa Jurado\nDiciembre de 2026\n\n<size=24><b>¡Gracias por jugar!</b></size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3510,10 +3511,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
-  m_fontSizeBase: 25
+  m_fontSize: 35
+  m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 12
   m_fontSizeMax: 24
   m_fontStyle: 1
@@ -3579,6 +3580,7 @@ MonoBehaviour:
   creditos: {fileID: 1810000400}
   etiquetaCreditos: {fileID: 1810000107}
   ocultarEnCreditos:
+  - {fileID: 1462004400}
   - {fileID: 1218359768}
   - {fileID: 1805000060}
   - {fileID: 1810000000}
@@ -6286,6 +6288,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1951100100}
   m_CullTransparentMesh: 1
+--- !u!114 &1967900451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810000400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14a5533f9ca46ae959eee9a688d70de, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Creditos
+  pasos:
+  - {fileID: -7691096663412189274, guid: 88dfda95a3f822d41bf92512a2ac921e, type: 3}
+  - {fileID: -3576788465335234342, guid: 1d4ef4645704a92449cb513f2ca8b0e2, type: 3}
+  musica: {fileID: 8300000, guid: 9119ef19b9156b645ae25937b959320f, type: 3}
+  velocidad: 34
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
